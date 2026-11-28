@@ -1,0 +1,51 @@
+name: Unzip Doubao Source
+
+on:
+  push:
+    paths:
+      - "**.zip"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Find ZIP file
+        id: findzip
+        run: |
+          ZIP_FILE=$(find . -maxdepth 1 -type f -iname "*.zip" | head -n 1)
+
+          if [ -z "$ZIP_FILE" ]; then
+            echo "没有找到根目录中的 ZIP 文件"
+            exit 1
+          fi
+
+          echo "zip_file=$ZIP_FILE" >> "$GITHUB_OUTPUT"
+          echo "找到文件：$ZIP_FILE"
+
+      - name: Extract ZIP
+        run: |
+          rm -rf unpacked
+          mkdir -p unpacked
+          unzip -o "${{ steps.findzip.outputs.zip_file }}" -d unpacked
+
+      - name: Commit extracted files
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add unpacked/
+
+          if git diff --cached --quiet; then
+            echo "没有新的解压文件需要提交"
+          else
+            git commit -m "Extract Doubao source files"
+            git push
+          fi
