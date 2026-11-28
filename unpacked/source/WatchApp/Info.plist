@@ -1,0 +1,23 @@
+{
+  "CFBundleDevelopmentRegion": "zh_CN",
+  "CFBundleDisplayName": "配套视频手表",
+  "CFBundleExecutable": "$(EXECUTABLE_NAME)",
+  "CFBundleIdentifier": "$(PRODUCT_BUNDLE_IDENTIFIER)",
+  "CFBundleInfoDictionaryVersion": "6.0",
+  "CFBundleName": "$(PRODUCT_NAME)",
+  "CFBundlePackageType": "APPL",
+  "CFBundleShortVersionString": "1.0.0",
+  "CFBundleVersion": "1",
+
+  "WKApplication": true,
+
+  "WKCompanionAppBundleIdentifier": "com.example.companionvideo",
+
+  "WKAppBundleIdentifier": "com.example.companionvideo.watchkitapp",
+
+  "WKWatchKitApp": true,
+
+  "WKRunsIndependentlyOfCompanionApp": true,
+
+  "UIBackgroundModes": ["audio", "processing"]
+}
